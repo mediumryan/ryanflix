@@ -1,37 +1,46 @@
 'use client';
 
 import { Card, CardContent } from '@/components/ui/card';
-import { AccentTextColor } from '@/utils/theme';
+import { cn } from '@/lib/utils';
 import { getImages } from '@/utils/getImage';
+import {
+  AccentTextColor,
+  POSTER_CARD_STYLE,
+  POSTER_IMAGE_STYLE,
+  POSTER_OVERLAY_STYLE,
+  POSTER_SKELETON_STYLE,
+  POSTER_TITLE_STYLE,
+} from '@/utils/theme';
+import { Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Loader2 } from 'lucide-react';
 
-export default function SearchItem({ item, link }: { item: any, link: string }) {
+export default function SearchItem({ item, link }: { item: any; link: string }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <Card>
-      <CardContent className="group relative flex aspect-square items-center justify-center p-2 origin-bottom duration-300 hover:-translate-y-4">
+      <CardContent className={POSTER_CARD_STYLE}>
         <Link href={link} className="w-full h-full relative block">
           {!loaded && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 rounded-md animate-pulse z-10">
-              <Loader2 className="w-8 h-8 text-red-500 animate-spin" />
+            <div className={POSTER_SKELETON_STYLE}>
+              <Loader2 className="w-8 h-8 text-brand animate-spin" />
             </div>
           )}
           <Image
             fill
-            className={`rounded-md group-hover:opacity-15 transition-opacity duration-300 ${
+            className={cn(
+              POSTER_IMAGE_STYLE,
               loaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            )}
             src={getImages(item.poster_path || item.backdrop_path)}
             alt={item.name || item.title || ''}
             onLoad={() => setLoaded(true)}
           />
-          <div className="absolute text-white top-0 left-0 w-full h-full pt-4 px-4 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 z-20">
+          <div className={POSTER_OVERLAY_STYLE}>
             <h4
-              className="text-xl text-center"
+              className={POSTER_TITLE_STYLE}
               style={{ textShadow: AccentTextColor }}
             >
               {item.media_type === 'movie'

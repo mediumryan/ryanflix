@@ -8,12 +8,20 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import Link from 'next/link';
+import { cn } from '@/lib/utils';
 import { getImages } from '@/utils/getImage';
-import { AccentTextColor } from '@/utils/theme';
-import Image from 'next/image';
-import type { Tv } from '@/service/tvShowService';
+import {
+  AccentTextColor,
+  POSTER_CARD_STYLE,
+  POSTER_IMAGE_STYLE,
+  POSTER_OVERLAY_STYLE,
+  POSTER_TITLE_STYLE,
+  SECTION_HEADING_STYLE,
+} from '@/utils/theme';
 import { PlayCircle } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Tv } from '@/service/tvShowService';
 
 interface ContentSliderProps {
   subTitle: string;
@@ -27,12 +35,15 @@ export default function ContentSlider({
   data,
 }: ContentSliderProps) {
   return (
-    <div className="bg-black w-full py-2">
+    <div className="bg-background w-full py-2">
       <Link className="group flex items-center w-48 pt-2" href={`/tv/${link}`}>
-        <h3 className="text-lg ml-2" style={{ textShadow: AccentTextColor }}>
+        <h3
+          className={cn(SECTION_HEADING_STYLE, 'ml-2')}
+          style={{ textShadow: AccentTextColor }}
+        >
           {subTitle}
         </h3>
-        <PlayCircle className="group-hover:scale-110 duration-300 " />
+        <PlayCircle className="transition-transform duration-300 group-hover:scale-110" />
       </Link>
       <div className="w-full flex justify-center">
         <Carousel className="w-7/12 md:w-11/12">
@@ -44,19 +55,19 @@ export default function ContentSlider({
               >
                 <div className="p-1">
                   <Card>
-                    <CardContent className="group relative flex aspect-square items-center justify-center p-2 origin-bottom duration-300 hover:-translate-y-4">
+                    <CardContent className={POSTER_CARD_STYLE}>
                       <Link href={`/tv/detail/${item.id}`}>
                         <Image
                           fill
-                          className="rounded-md group-hover:opacity-15"
+                          className={POSTER_IMAGE_STYLE}
                           src={getImages(
                             item.poster_path || item.backdrop_path
                           )}
                           alt={item.name}
                         />
-                        <div className="absolute text-white top-0 left-0 w-full h-full pt-4 px-4 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div className={POSTER_OVERLAY_STYLE}>
                           <h4
-                            className="text-xl"
+                            className={POSTER_TITLE_STYLE}
                             style={{ textShadow: AccentTextColor }}
                           >
                             {item.name}({item.vote_average.toFixed(1)})

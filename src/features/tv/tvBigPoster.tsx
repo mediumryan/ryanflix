@@ -1,5 +1,12 @@
 'use client';
 
+import { cn } from '@/lib/utils';
+import {
+  AccentTextColor,
+  BODY_TEXT_STYLE,
+  MUTED_TEXT_STYLE,
+  POSTER_INFO_PANEL_STYLE,
+} from '@/utils/theme';
 import type { Tv } from '@/service/tvShowService';
 import { convertGenres } from '@/utils/convertGnresTv';
 import { getImages } from '@/utils/getImage';
@@ -28,21 +35,32 @@ export default function TvBigPoster({ bigPosterItem }: TvBigPosterProps) {
       <div className="absolute inset-0 bg-gradient-to-br from-black to-transparent z-20"></div>
       {/* big poster - info box */}
       <div
-        className="absolute top-1/2 left-4 w-3/4 md:w-1/2 min-h-48 max-h-full bg-black z-30 opacity-80 p-4 rounded-lg
-    flex flex-col
-  "
+        className={cn(
+          'absolute top-1/2 left-4 w-3/4 md:w-1/2 min-h-48 max-h-full z-30 p-6 flex flex-col',
+          POSTER_INFO_PANEL_STYLE
+        )}
       >
-        <h2 className="text-2xl">{bigPosterItem.name}</h2>
-        <h5 className="mb-4">{bigPosterItem.original_name}</h5>
-        <p className="text-sm">{bigPosterItem.overview}</p>
-        <p className="text-sm mt-4">
-          {t('detail.genre')} : {convertGenres(bigPosterItem.genre_ids, i18n.language)}
+        <h2
+          className="text-2xl font-bold"
+          style={{ textShadow: AccentTextColor }}
+        >
+          {bigPosterItem.name}
+        </h2>
+        <h5 className={cn('mb-4', MUTED_TEXT_STYLE)}>
+          {bigPosterItem.original_name}
+        </h5>
+        <p className={cn('line-clamp-6', BODY_TEXT_STYLE)}>
+          {bigPosterItem.overview}
+        </p>
+        <p className={cn('mt-4', BODY_TEXT_STYLE)}>
+          {t('detail.genre')} :{' '}
+          {convertGenres(bigPosterItem.genre_ids, i18n.language)}
         </p>
         <Link
-          className="py-2 my-2 w-12 flex justify-center items-center hover:text-red-500"
+          className="mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/10 text-foreground transition-colors hover:bg-white/20 hover:text-brand"
           href={`/tv/detail/${bigPosterItem.id}`}
         >
-          <InfoIcon />
+          <InfoIcon className="h-4 w-4" />
         </Link>
       </div>
     </div>

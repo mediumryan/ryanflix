@@ -21,10 +21,10 @@ export default function RootLayout({
   const initialLanguage = cookieStore.get('language')?.value || 'ja';
 
   return (
-    <html lang={initialLanguage}>
+    <html lang={initialLanguage} className="dark">
       <body className={inter.className}>
         <I18nProvider initialLanguage={initialLanguage}>
-          <div className="h-screen bg-black text-sky-50">
+          <div className="h-screen bg-background text-foreground">
             <Navigation />
             {children}
           </div>

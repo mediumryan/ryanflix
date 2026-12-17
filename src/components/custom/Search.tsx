@@ -24,19 +24,22 @@ export default function Search() {
       onSubmit={onSubmit}
       className="flex w-full max-w-2xl items-center gap-3 px-6"
     >
-        <input
-          aria-label={t('nav.search')}
-          className="h-12 flex-1 rounded-md border border-zinc-700 bg-zinc-900 px-4 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-red-500"
-          type="text"
-          placeholder={t('nav.searchPlaceholder')}
-          value={search}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            setSearch(e.currentTarget.value);
-          }}
-        />
-        <Button type="submit" className="h-12 bg-red-600 px-6 hover:bg-red-700">
-          {t('nav.search')}
-        </Button>
+      <input
+        aria-label={t('nav.search')}
+        className="h-12 flex-1 rounded-md border border-white/10 bg-white/5 px-4 text-foreground outline-none transition-colors placeholder:text-foreground/40 focus:border-brand"
+        type="text"
+        placeholder={t('nav.searchPlaceholder')}
+        value={search}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+          setSearch(e.currentTarget.value);
+        }}
+      />
+      <Button
+        type="submit"
+        className="h-12 bg-brand px-6 font-semibold text-brand-foreground hover:bg-brand-strong"
+      >
+        {t('nav.search')}
+      </Button>
     </form>
   );
 }

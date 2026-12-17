@@ -2,7 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  ryanflix는 다크 테마 전용 스트리밍 앱입니다.
+  src/app/layout.tsx 에서 html에 dark 클래스를 고정하고,
+  아래 .dark 토큰을 ryanflix 팔레트로 정의해 모든 화면이 같은 색을 쓰도록 합니다.
+
+  - background / foreground : 화면 바탕(블랙)과 기본 텍스트(오프화이트)
+  - brand                   : 로고, 강조 텍스트, 포커스, 주요 버튼에 쓰는 단일 레드
+  - card / popover / muted / accent : 블랙 위에 얹는 패널 표면
+*/
 @layer base {
+  /* shadcn/ui 기본(라이트) 토큰 - 이 앱은 항상 .dark 를 사용합니다. */
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
@@ -24,6 +34,12 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
     --radius: 0.5rem;
+
+    /* ryanflix 브랜드 레드 - 라이트/다크와 무관하게 항상 같은 값 */
+    --brand: 0 84% 60%;
+    --brand-strong: 0 72% 51%;
+    --brand-foreground: 0 0% 100%;
+
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -32,25 +48,33 @@
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 0 0% 0%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+
+    --card: 0 0% 5%;
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 0 0% 5%;
     --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
+
+    --primary: 0 84% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
+
+    --muted: 0 0% 15%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 84% 60%;
+
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -60,6 +84,10 @@
 }
 
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   * {
     @apply border-border;
   }

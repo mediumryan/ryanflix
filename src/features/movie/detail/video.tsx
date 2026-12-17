@@ -18,11 +18,11 @@ function VideoIframe({ videoKey, title }: { videoKey: string; title: string }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+    <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-background">
       {!loaded && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 rounded-md">
-          <Loader2 className="h-8 w-8 animate-spin text-red-500" />
-          <p className="mt-2 text-sm text-sky-50/60 animate-pulse">Loading video...</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-900 rounded-md">
+          <Loader2 className="h-8 w-8 animate-spin text-brand" />
+          <p className="mt-2 text-sm text-foreground/60 animate-pulse">Loading video...</p>
         </div>
       )}
       <iframe
@@ -74,7 +74,7 @@ export default function MovieDetailVideo({
             <div className="h-full p-1">
               <Card className="h-full overflow-hidden border-white/10 bg-black/40">
                 <CardContent className="flex h-full items-center justify-center p-2 sm:p-4">
-                  <div className="flex h-full w-full items-center justify-center rounded-xl bg-black/70 text-center text-xl text-sky-50 sm:text-2xl">
+                  <div className="flex h-full w-full items-center justify-center rounded-lg bg-black/70 text-center text-xl text-foreground sm:text-2xl">
                     No Video
                   </div>
                 </CardContent>
