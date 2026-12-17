@@ -39,13 +39,16 @@ export default function Description({
         open ? 'hidden' : 'block'
       } md:block min-w-0 duration-700 origin-center`}
     >
-      <h2 className="break-words text-3xl font-bold leading-tight sm:text-4xl" style={{ textShadow: AccentTextColor }}>
+      <h2
+        className="break-words text-3xl font-bold leading-tight sm:text-4xl"
+        style={{ textShadow: AccentTextColor }}
+      >
         {TvDetailData.name}
       </h2>
-      <h5 className="mt-2 text-sm text-sky-50/60">{TvDetailData.original_name}</h5>
-      <div className="my-7 space-y-3 text-sm leading-6 text-sky-50/80 sm:my-9">
+      <h5 className="mt-2 text-sm text-foreground/60">{TvDetailData.original_name}</h5>
+      <div className="my-7 space-y-3 text-sm leading-6 text-foreground/80 sm:my-9">
         <p
-          className="text-lg italic leading-7 text-sky-50"
+          className="text-lg italic leading-7 text-foreground"
           style={{ textShadow: AccentTextColor }}
         >
           {TvDetailData.tagline}
@@ -53,24 +56,23 @@ export default function Description({
         <p className="max-h-40 overflow-y-auto pr-2 sm:max-h-48">{TvDetailData.overview}</p>
       </div>
       <div className="flex flex-wrap items-start gap-x-2 gap-y-1 text-sm">
-        <span className="shrink-0 text-sky-50/60">{t('detail.genre')} :</span>
+        <span className="shrink-0 text-foreground/60">{t('detail.genre')} :</span>
         <p className="min-w-0 break-words">{tvDetailGenre}</p>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-2 text-sm">
-        <span className="shrink-0 text-sky-50/60">{t('detail.rating')} :</span>
+        <span className="shrink-0 text-foreground/60">{t('detail.rating')} :</span>
         <div className="flex items-center">
           {voteArr.map((_, index: number) => {
-          return (
-            <span
-              key={index}
-              className={`mr-1 h-3 w-1.5 rounded-sm ${
-                TvDetailData.vote_average.toFixed(1) > index
-                  ? 'bg-red-500'
-                  : 'bg-sky-50'
-              }
-              `}
-            />
-          );
+            return (
+              <span
+                key={index}
+                className={`mr-1 h-3 w-1.5 rounded-sm ${
+                  TvDetailData.vote_average.toFixed(1) > index
+                    ? 'bg-brand'
+                    : 'bg-foreground'
+                }`}
+              />
+            );
           })}
         </div>
         <span className="tracking-wider">
@@ -78,7 +80,7 @@ export default function Description({
         </span>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-        <span className="shrink-0 text-sky-50/60">{t('detail.productionCompany')} :</span>
+        <span className="shrink-0 text-foreground/60">{t('detail.productionCompany')} :</span>
         <div className="flex flex-wrap gap-1">
           {TvDetailData.production_companies
           .slice(0, 5)
@@ -92,15 +94,15 @@ export default function Description({
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-start gap-x-2 gap-y-1 text-sm">
-        <span className="shrink-0 text-sky-50/60">{t('detail.cast')} :</span>
+        <span className="shrink-0 text-foreground/60">{t('detail.cast')} :</span>
         <span className="min-w-0 break-words">{tvDetailCredit}</span>
       </div>
       <div className="mt-3 flex flex-wrap items-start gap-x-2 text-sm">
-        <span className="shrink-0 text-sky-50/60">{t('detail.homepage')} :</span>
+        <span className="shrink-0 text-foreground/60">{t('detail.homepage')} :</span>
         <p className="min-w-0 break-all">
           <Link
             target="blank"
-            className="text-red-300 hover:text-red-200"
+            className="text-brand hover:text-brand-strong"
             href={TvDetailData.homepage}
           >
             {TvDetailData.homepage}
@@ -108,18 +110,18 @@ export default function Description({
         </p>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-2 text-sm">
-        <span className="text-sky-50/60">{t('detail.firstAirDate')} :</span>
+        <span className="text-foreground/60">{t('detail.firstAirDate')} :</span>
         <p>{TvDetailData.first_air_date}</p>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-2 text-sm">
-        <span className="text-sky-50/60">{t('detail.status')} :</span>
+        <span className="text-foreground/60">{t('detail.status')} :</span>
         <p>
           {TvDetailData.status === 'Returning Series' ? t('detail.statusOnAir') : t('detail.statusEnded')}
         </p>
       </div>
       <div className="mt-4 flex items-center text-sm">
         {TvDetailData.adult && (
-          <span className="rounded-full bg-red-500/90 px-3 py-1 text-xs font-semibold">R18+</span>
+          <span className="rounded-full bg-brand/90 px-3 py-1 text-xs font-semibold">R18+</span>
         )}
       </div>
     </div>

@@ -1,14 +1,22 @@
 'use client';
 
+import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 import { getImages } from '@/utils/getImage';
+import {
+  AccentTextColor,
+  POSTER_CARD_STYLE,
+  POSTER_IMAGE_STYLE,
+  POSTER_OVERLAY_STYLE,
+  POSTER_SKELETON_STYLE,
+  POSTER_TITLE_STYLE,
+} from '@/utils/theme';
+import { Loader } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
-import { AccentTextColor } from '@/utils/theme';
 import { useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import type { Tv } from '@/service/tvShowService';
-import { Loader } from 'lucide-react';
 
 interface ContentProps {
   data: Tv[];
@@ -28,6 +36,7 @@ export default function Content({ data, type }: ContentProps) {
   useEffect(() => {
     if (dataArr.length === 0) {
       setDataArr(data);
+      setIsLoadedList(Array(data.length).fill(false));
     }
   }, [data, dataArr.length]);
 
@@ -46,6 +55,10 @@ export default function Content({ data, type }: ContentProps) {
         const newData = [...pre, ...data];
         return newData;
       });
+      setIsLoadedList((prev) => [
+        ...prev,
+        ...Array(data.length).fill(false),
+      ]);
     };
     if (inView) {
       getData();
@@ -55,29 +68,26 @@ export default function Content({ data, type }: ContentProps) {
   return (
     <div
       id={`tv-content-${type}`}
-      className="grid grid-cols-2 md:grid-cols-5 gap-4 px-12 mb-12 md:px-24 md:pb-24"
+      className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 px-6 mb-12 md:px-24 md:pb-24"
     >
       {dataArr.map((item, index) => (
         <Card key={item.id}>
-          <CardContent className="group relative flex aspect-square items-center justify-center p-2 origin-bottom duration-300 hover:-translate-y-4">
+          <CardContent className={POSTER_CARD_STYLE}>
             <Link href={`/tv/detail/${item.id}`}>
               {!isLoadedList[index] && (
                 <>
-                  <div className="absolute inset-0 bg-gray-300 animate-pulse rounded-md z-10"></div>
+                  <div className={POSTER_SKELETON_STYLE}></div>
                   <div className="w-full h-full flex items-center justify-center">
-                    <Loader
-                      className="animate-spin text-gray-500"
-                      size={40}
-                      style={{ textShadow: AccentTextColor }}
-                    />
+                    <Loader className="animate-spin text-brand" size={40} />
                   </div>
                 </>
               )}
               <Image
                 fill
-                className={`rounded-md group-hover:opacity-15 transition-opacity duration-300 ${
+                className={cn(
+                  POSTER_IMAGE_STYLE,
                   isLoadedList[index] ? 'opacity-100' : 'opacity-0'
-                }`}
+                )}
                 src={getImages(item.poster_path || item.backdrop_path)}
                 alt={item.name ? item.name : 'No title'}
                 onLoad={() => {
@@ -88,8 +98,11 @@ export default function Content({ data, type }: ContentProps) {
                   });
                 }}
               />
-              <div className="absolute text-white top-0 left-0 w-full h-full pt-4 px-4 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
-                <h4 className="text-xl" style={{ textShadow: AccentTextColor }}>
+              <div className={POSTER_OVERLAY_STYLE}>
+                <h4
+                  className={POSTER_TITLE_STYLE}
+                  style={{ textShadow: AccentTextColor }}
+                >
                   {item.title}({item.vote_average?.toFixed(1)})
                 </h4>
               </div>

@@ -22,7 +22,7 @@ const SearchPage = async ({ searchParams }: SearchPageProps) => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <div
         className={`flex w-full justify-center ${
           keyword ? 'pt-24' : 'pt-[18vh]'
@@ -33,8 +33,8 @@ const SearchPage = async ({ searchParams }: SearchPageProps) => {
 
       {keyword && (
         <>
-          <SearchResultLabel dataLength={data.length} keyword={keyword}/>
-          <div className="grid grid-cols-2 gap-4 px-6 pb-12 sm:grid-cols-3 md:grid-cols-5 md:px-24 md:pb-24">
+          <SearchResultLabel dataLength={data.length} keyword={keyword} />
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 px-6 pb-12 md:px-24 md:pb-24">
             {data.map((item: any) => (
               <SearchItem
                 key={`${item.media_type}-${item.id}`}

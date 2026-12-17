@@ -49,7 +49,7 @@ export function LanguageSelector({ open }: LanguageSelectorProps) {
         }}
       >
         <SelectTrigger
-          className={`${open ? 'flex' : 'hidden'} md:flex w-20 h-8 md:h-10 bg-transparent text-white justify-evenly border border-gray-500 rounded p-1 mx-2`}
+          className={`${open ? 'flex' : 'hidden'} md:flex w-20 h-8 md:h-10 bg-white/5 text-foreground justify-evenly border border-white/10 rounded-md p-1 mx-2 transition-colors hover:bg-white/10`}
         >
           <SelectValue />
         </SelectTrigger>
